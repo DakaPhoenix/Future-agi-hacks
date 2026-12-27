@@ -39,6 +39,38 @@ python3 -m wao_proof verify "The team leader approved the final track choice"
 Each run prints the full receipt JSON, including the trace
 (plan → retrieve → verifier refutation attempt → verdict → citation gate).
 
+## Grants mode — WAO Proof Agent for Grants
+
+Finds grants, then tries to *refute* each one before trusting it. Deadline
+(published? matches the claim? not expired?), eligibility (applicant tags
+cover the required tags?), and amount (published? matches the claim?) are
+checked field by field against the cited source. The receipt shows every
+**refutation attempt** — check, claim, source value, citation, outcome —
+not just the verdict: the audit trail is the product. Expired, mismatched,
+or ineligible grants are `REFUTED`; missing data is `UNSUPPORTED` and
+flagged, never invented. A human always approves before anything is
+submitted; a supported grant comes with a draft checklist. Synthetic
+corpus (`data/grants.json`: current + planted expired + missing-data
+listings), fixed demo date 2026-12-26 so the demo reproduces exactly.
+
+```bash
+# Demo: true grant SUPPORTED, planted expired grant REFUTED (EXPIRED check)
+python3 -m wao_proof grants demo
+
+# Find current grants by topic (expired excluded)
+python3 -m wao_proof grants list --topic ai
+
+# Verify one grant against claimed deadline / amount / applicant tags
+python3 -m wao_proof grants verify synthetic-river-arts-2027 \
+  --deadline 2027-03-15 --amount 25000 --tags nonprofit,arts,california
+
+python3 -m wao_proof grants eval   # 12-case grant eval set
+```
+
+Grant evals: `evals/grant_cases.json`, 12 synthetic cases (supported,
+expired, amount/deadline mismatch, ineligible, missing-data, unknown).
+Current result: **12/12 (accuracy 1.0)**.
+
 ## How it doesn't hallucinate
 
 - **Citation-required gate:** a claim is `SUPPORTED` only with cited evidence
@@ -68,8 +100,11 @@ receipt hashes. Current result: **20/20 (accuracy 1.0)** on the synthetic set.
 
 ```
 wao_proof/agent.py    verifier, receipt, retrieval agent, eval runner
-wao_proof/__main__.py CLI (verify / eval)
+wao_proof/grants.py   grants mode: find + field-by-field refutation receipts
+wao_proof/__main__.py CLI (verify / eval / grants list|verify|demo|eval)
 data/corpus.json      synthetic evidence corpus
+data/grants.json      synthetic grants corpus (current + expired + missing)
 evals/cases.json      20 synthetic eval cases
-tests/test_agent.py   unittest suite
+evals/grant_cases.json 12 synthetic grant eval cases
+tests/                unittest suites (15 tests)
 ```
