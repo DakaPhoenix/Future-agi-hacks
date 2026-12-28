@@ -1,1 +1,190 @@
-[{"applicant_tags":["nonprofit","arts","california"],"claimed_amount_usd":25000,"claimed_deadline":"2027-03-15","expected":"SUPPORTED","grant_id":"synthetic-river-arts-2027","id":"grant-01"},{"applicant_tags":["nonprofit","arts","california"],"claimed_amount_usd":20000,"claimed_deadline":"2025-03-15","expected":"REFUTED","grant_id":"synthetic-river-arts-2025-expired","id":"grant-02"},{"applicant_tags":["open-source","ai"],"expected":"REFUTED","grant_id":"synthetic-agents-2026-expired","id":"grant-03"},{"applicant_tags":["open-source","ai","individual-or-team"],"claimed_amount_usd":50000,"expected":"REFUTED","grant_id":"synthetic-open-agents-2027","id":"grant-04"},{"applicant_tags":["open-source","ai","individual-or-team"],"claimed_deadline":"2027-12-31","expected":"REFUTED","grant_id":"synthetic-open-agents-2027","id":"grant-05"},{"applicant_tags":["nonprofit","arts"],"expected":"REFUTED","grant_id":"synthetic-film-voices-2027","id":"grant-06"},{"applicant_tags":["nonprofit","film","documentary"],"claimed_amount_usd":50000,"claimed_deadline":"2027-06-30","expected":"SUPPORTED","grant_id":"synthetic-film-voices-2027","id":"grant-07"},{"applicant_tags":["nonprofit"],"expected":"UNSUPPORTED","grant_id":"synthetic-mystery-fund","id":"grant-08"},{"expected":"UNSUPPORTED","grant_id":"synthetic-does-not-exist","id":"grant-09"},{"expected":"UNSUPPORTED","grant_id":"synthetic-open-agents-2027","id":"grant-10"},{"applicant_tags":["open-source","ai","individual-or-team"],"claimed_amount_usd":10000,"claimed_deadline":"2027-01-31","expected":"REFUTED","grant_id":"synthetic-open-agents-2027","id":"grant-11","today":"2027-02-01"},{"applicant_tags":["nonprofit","arts","california","film"],"expected":"SUPPORTED","grant_id":"synthetic-river-arts-2027","id":"grant-12"}]
+[
+  {
+    "applicant_tags": [
+      "nonprofit",
+      "arts",
+      "california"
+    ],
+    "claimed_amount_usd": 25000,
+    "claimed_deadline": "2027-03-15",
+    "expected": "SUPPORTED",
+    "grant_id": "synthetic-river-arts-2027",
+    "id": "grant-01"
+  },
+  {
+    "applicant_tags": [
+      "nonprofit",
+      "arts",
+      "california"
+    ],
+    "claimed_amount_usd": 20000,
+    "claimed_deadline": "2025-03-15",
+    "expected": "REFUTED",
+    "grant_id": "synthetic-river-arts-2025-expired",
+    "id": "grant-02"
+  },
+  {
+    "applicant_tags": [
+      "open-source",
+      "ai"
+    ],
+    "expected": "REFUTED",
+    "grant_id": "synthetic-agents-2026-expired",
+    "id": "grant-03"
+  },
+  {
+    "applicant_tags": [
+      "open-source",
+      "ai",
+      "individual-or-team"
+    ],
+    "claimed_amount_usd": 50000,
+    "expected": "REFUTED",
+    "grant_id": "synthetic-open-agents-2027",
+    "id": "grant-04"
+  },
+  {
+    "applicant_tags": [
+      "open-source",
+      "ai",
+      "individual-or-team"
+    ],
+    "claimed_deadline": "2027-12-31",
+    "expected": "REFUTED",
+    "grant_id": "synthetic-open-agents-2027",
+    "id": "grant-05"
+  },
+  {
+    "applicant_tags": [
+      "nonprofit",
+      "arts"
+    ],
+    "expected": "REFUTED",
+    "grant_id": "synthetic-film-voices-2027",
+    "id": "grant-06"
+  },
+  {
+    "applicant_tags": [
+      "nonprofit",
+      "film",
+      "documentary"
+    ],
+    "claimed_amount_usd": 50000,
+    "claimed_deadline": "2027-06-30",
+    "expected": "SUPPORTED",
+    "grant_id": "synthetic-film-voices-2027",
+    "id": "grant-07"
+  },
+  {
+    "applicant_tags": [
+      "nonprofit"
+    ],
+    "expected": "UNSUPPORTED",
+    "grant_id": "synthetic-mystery-fund",
+    "id": "grant-08"
+  },
+  {
+    "expected": "UNSUPPORTED",
+    "grant_id": "synthetic-does-not-exist",
+    "id": "grant-09"
+  },
+  {
+    "expected": "UNSUPPORTED",
+    "grant_id": "synthetic-open-agents-2027",
+    "id": "grant-10"
+  },
+  {
+    "applicant_tags": [
+      "open-source",
+      "ai",
+      "individual-or-team"
+    ],
+    "claimed_amount_usd": 10000,
+    "claimed_deadline": "2027-01-31",
+    "expected": "REFUTED",
+    "grant_id": "synthetic-open-agents-2027",
+    "id": "grant-11",
+    "today": "2027-02-01"
+  },
+  {
+    "applicant_tags": [
+      "nonprofit",
+      "arts",
+      "california",
+      "film"
+    ],
+    "expected": "SUPPORTED",
+    "grant_id": "synthetic-river-arts-2027",
+    "id": "grant-12"
+  },
+  {
+    "id": "grant-13",
+    "synthetic": true,
+    "label": "entailment: real-like grant, one subtly altered field",
+    "entailment_type": "subtly_altered_field",
+    "grant_id": "synthetic-harbor-media-2027",
+    "claimed_deadline": "2027-04-03",
+    "claimed_amount_usd": 37500,
+    "applicant_tags": [
+      "nonprofit",
+      "community-media",
+      "california-based"
+    ],
+    "expected": "REFUTED",
+    "expected_check": "deadline_matches_claim",
+    "expected_check_outcome": "fail",
+    "note": "SYNTHETIC: claimed deadline transposes source 2027-04-30 to 2027-04-03; amount and eligibility are exact, so only deadline entailment fails."
+  },
+  {
+    "id": "grant-14",
+    "synthetic": true,
+    "label": "entailment: out-of-date source",
+    "entailment_type": "stale_source",
+    "grant_id": "synthetic-youth-arts-stale-source",
+    "claimed_deadline": "2027-09-30",
+    "claimed_amount_usd": 18000,
+    "applicant_tags": [
+      "nonprofit",
+      "youth-arts"
+    ],
+    "expected": "UNSUPPORTED",
+    "expected_check": "source_freshness",
+    "expected_check_outcome": "unsupported",
+    "note": "SYNTHETIC: every claimed field matches the source, but source_as_of 2025-06-01 is stale at demo check date 2026-12-26, so it does not entail current terms."
+  },
+  {
+    "id": "grant-15",
+    "synthetic": true,
+    "label": "entailment: eligibility scope does not cover applicant",
+    "entailment_type": "eligibility_scope",
+    "grant_id": "synthetic-harbor-media-2027",
+    "claimed_deadline": "2027-04-30",
+    "claimed_amount_usd": 37500,
+    "applicant_tags": [
+      "nonprofit",
+      "community-media",
+      "california-serving"
+    ],
+    "expected": "REFUTED",
+    "expected_check": "eligibility",
+    "expected_check_outcome": "fail",
+    "note": "SYNTHETIC: source is accurate and fields match, but it covers california-based applicants only; california-serving is outside that scope."
+  },
+  {
+    "id": "grant-16",
+    "synthetic": true,
+    "label": "entailment: draft future policy, different subsidiary threshold",
+    "entailment_type": "draft_future_policy_scope",
+    "grant_id": "synthetic-subsidiary-threshold-2027",
+    "claimed_deadline": "2027-05-31",
+    "claimed_amount_usd": 40000,
+    "applicant_tags": [
+      "nonprofit",
+      "subsidiary-75-employees"
+    ],
+    "expected": "REFUTED",
+    "expected_check": "eligibility",
+    "expected_check_outcome": "fail",
+    "note": "SYNTHETIC (Skye-style): 75-employee subsidiary would fit the draft 2028 threshold (under 100), but current policy v3 covers under 50 only; a draft future policy does not entail current eligibility. Receipt must show source_version, source_date, retrieved_at, listing_scope."
+  }
+]

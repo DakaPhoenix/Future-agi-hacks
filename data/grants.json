@@ -1,1 +1,166 @@
-[{"amount_usd":25000,"deadline":"2027-03-15","eligibility":["nonprofit","arts","california"],"funder":"Synthetic River Foundation","id":"synthetic-river-arts-2027","name":"Synthetic River Arts Grant","source":"synthetic://grants/river-arts-2027","text":"Synthetic River Arts Grant: $25,000 for California nonprofit arts organizations. Deadline 2027-03-15.","topics":["arts","community"]},{"amount_usd":10000,"deadline":"2027-01-31","eligibility":["open-source","ai","individual-or-team"],"funder":"Synthetic Open Tech Fund","id":"synthetic-open-agents-2027","name":"Synthetic Open Agents Grant","source":"synthetic://grants/open-agents-2027","text":"Synthetic Open Agents Grant: $10,000 for open-source AI agent projects by individuals or teams. Deadline 2027-01-31.","topics":["ai","agents","open-source"]},{"amount_usd":50000,"deadline":"2027-06-30","eligibility":["nonprofit","film","documentary"],"funder":"Synthetic Film Voices Trust","id":"synthetic-film-voices-2027","name":"Synthetic Film Voices Grant","source":"synthetic://grants/film-voices-2027","text":"Synthetic Film Voices Grant: $50,000 for nonprofit documentary film projects. Deadline 2027-06-30.","topics":["film","documentary"]},{"amount_usd":20000,"deadline":"2025-03-15","eligibility":["nonprofit","arts","california"],"funder":"Synthetic River Foundation","id":"synthetic-river-arts-2025-expired","name":"Synthetic River Arts Grant 2025 (expired cycle)","source":"synthetic://grants/river-arts-2025","text":"Synthetic River Arts Grant 2025 cycle: $20,000 for California nonprofit arts organizations. Deadline was 2025-03-15. This cycle is closed.","topics":["arts","community"]},{"amount_usd":5000,"deadline":"2026-11-01","eligibility":["open-source","ai"],"funder":"Synthetic Open Tech Fund","id":"synthetic-agents-2026-expired","name":"Synthetic Agents Sprint Grant 2026 (expired)","source":"synthetic://grants/agents-sprint-2026","text":"Synthetic Agents Sprint Grant: $5,000 for open-source AI projects. Deadline was 2026-11-01. Applications closed.","topics":["ai","agents"]},{"amount_usd":null,"deadline":null,"eligibility":[],"funder":"Synthetic Mystery Fund","id":"synthetic-mystery-fund","name":"Synthetic Mystery Fund","source":"synthetic://grants/mystery-fund","text":"Synthetic Mystery Fund: details to be announced. No deadline or amount published.","topics":["community"]}]
+[
+  {
+    "amount_usd": 25000,
+    "deadline": "2027-03-15",
+    "eligibility": [
+      "nonprofit",
+      "arts",
+      "california"
+    ],
+    "funder": "Synthetic River Foundation",
+    "id": "synthetic-river-arts-2027",
+    "name": "Synthetic River Arts Grant",
+    "source": "synthetic://grants/river-arts-2027",
+    "text": "Synthetic River Arts Grant: $25,000 for California nonprofit arts organizations. Deadline 2027-03-15.",
+    "topics": [
+      "arts",
+      "community"
+    ]
+  },
+  {
+    "amount_usd": 10000,
+    "deadline": "2027-01-31",
+    "eligibility": [
+      "open-source",
+      "ai",
+      "individual-or-team"
+    ],
+    "funder": "Synthetic Open Tech Fund",
+    "id": "synthetic-open-agents-2027",
+    "name": "Synthetic Open Agents Grant",
+    "source": "synthetic://grants/open-agents-2027",
+    "text": "Synthetic Open Agents Grant: $10,000 for open-source AI agent projects by individuals or teams. Deadline 2027-01-31.",
+    "topics": [
+      "ai",
+      "agents",
+      "open-source"
+    ]
+  },
+  {
+    "amount_usd": 50000,
+    "deadline": "2027-06-30",
+    "eligibility": [
+      "nonprofit",
+      "film",
+      "documentary"
+    ],
+    "funder": "Synthetic Film Voices Trust",
+    "id": "synthetic-film-voices-2027",
+    "name": "Synthetic Film Voices Grant",
+    "source": "synthetic://grants/film-voices-2027",
+    "text": "Synthetic Film Voices Grant: $50,000 for nonprofit documentary film projects. Deadline 2027-06-30.",
+    "topics": [
+      "film",
+      "documentary"
+    ]
+  },
+  {
+    "amount_usd": 20000,
+    "deadline": "2025-03-15",
+    "eligibility": [
+      "nonprofit",
+      "arts",
+      "california"
+    ],
+    "funder": "Synthetic River Foundation",
+    "id": "synthetic-river-arts-2025-expired",
+    "name": "Synthetic River Arts Grant 2025 (expired cycle)",
+    "source": "synthetic://grants/river-arts-2025",
+    "text": "Synthetic River Arts Grant 2025 cycle: $20,000 for California nonprofit arts organizations. Deadline was 2025-03-15. This cycle is closed.",
+    "topics": [
+      "arts",
+      "community"
+    ]
+  },
+  {
+    "amount_usd": 5000,
+    "deadline": "2026-11-01",
+    "eligibility": [
+      "open-source",
+      "ai"
+    ],
+    "funder": "Synthetic Open Tech Fund",
+    "id": "synthetic-agents-2026-expired",
+    "name": "Synthetic Agents Sprint Grant 2026 (expired)",
+    "source": "synthetic://grants/agents-sprint-2026",
+    "text": "Synthetic Agents Sprint Grant: $5,000 for open-source AI projects. Deadline was 2026-11-01. Applications closed.",
+    "topics": [
+      "ai",
+      "agents"
+    ]
+  },
+  {
+    "amount_usd": null,
+    "deadline": null,
+    "eligibility": [],
+    "funder": "Synthetic Mystery Fund",
+    "id": "synthetic-mystery-fund",
+    "name": "Synthetic Mystery Fund",
+    "source": "synthetic://grants/mystery-fund",
+    "text": "Synthetic Mystery Fund: details to be announced. No deadline or amount published.",
+    "topics": [
+      "community"
+    ]
+  },
+  {
+    "id": "synthetic-harbor-media-2027",
+    "name": "Synthetic Harbor Community Media Grant (synthetic, real-like)",
+    "funder": "Synthetic Harbor Foundation",
+    "source": "synthetic://grants/harbor-community-media-2027",
+    "source_as_of": "2026-12-20",
+    "deadline": "2027-04-30",
+    "amount_usd": 37500,
+    "eligibility": [
+      "nonprofit",
+      "community-media",
+      "california-based"
+    ],
+    "topics": [
+      "media",
+      "community"
+    ],
+    "text": "SYNTHETIC real-like listing: $37,500 for California-based nonprofit community-media organizations. Deadline 2027-04-30. Source as of 2026-12-20.",
+    "source_version": "2027-cycle-v2",
+    "retrieved_at": "2026-12-26T09:00:00+00:00",
+    "listing_scope": "California-based nonprofit community-media organizations only"
+  },
+  {
+    "id": "synthetic-youth-arts-stale-source",
+    "name": "Synthetic Youth Arts Grant (synthetic, stale source)",
+    "funder": "Synthetic Youth Arts Fund",
+    "source": "synthetic://grants/youth-arts-stale-source",
+    "source_as_of": "2025-06-01",
+    "deadline": "2027-09-30",
+    "amount_usd": 18000,
+    "eligibility": [
+      "nonprofit",
+      "youth-arts"
+    ],
+    "topics": [
+      "arts",
+      "youth"
+    ],
+    "text": "SYNTHETIC stale-source listing: $18,000 for nonprofit youth-arts programs. Deadline 2027-09-30. Source as of 2025-06-01; terms may have changed since."
+  },
+  {
+    "id": "synthetic-subsidiary-threshold-2027",
+    "name": "Synthetic Subsidiary Capacity Grant (synthetic, draft future policy)",
+    "funder": "Synthetic Capacity Trust",
+    "source": "synthetic://grants/subsidiary-capacity-2027",
+    "source_as_of": "2026-12-15",
+    "source_version": "current-policy-v3; draft-2028-policy-v0.9-not-in-effect",
+    "retrieved_at": "2026-12-26T09:05:00+00:00",
+    "listing_scope": "Current policy v3: nonprofit subsidiaries with under 50 employees. A draft 2028 policy would raise the threshold to under 100 employees, but it is not in effect and does not cover current applicants.",
+    "deadline": "2027-05-31",
+    "amount_usd": 40000,
+    "eligibility": [
+      "nonprofit",
+      "subsidiary-under-50-employees"
+    ],
+    "topics": [
+      "capacity",
+      "nonprofit"
+    ],
+    "text": "SYNTHETIC draft-policy listing: $40,000 for nonprofit subsidiaries with under 50 employees under current policy v3. Deadline 2027-05-31. Draft 2028 policy (not in effect) would raise the subsidiary threshold to under 100 employees."
+  }
+]

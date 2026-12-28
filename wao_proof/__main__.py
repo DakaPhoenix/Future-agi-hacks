@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .agent import ProofAgent, run_evals
 from .grants import DEMO_TODAY, GrantAgent, find_grants, run_grant_evals
+from .omega_lane import parse_grant_input, run_job
 
 ROOT = Path(__file__).resolve().parent.parent
 GRANTS = ROOT / "data" / "grants.json"
@@ -29,7 +30,17 @@ def main() -> int:
     gv.add_argument("--tags", help="applicant tags, comma-separated")
     gv.add_argument("--today", help="check date YYYY-MM-DD (demo default)")
     gsub.add_parser("demo", help="true grant passes, planted expired grant caught")
-    gsub.add_parser("eval", help="run the 12-case grant eval set")
+    gsub.add_parser("eval", help="run the 16-case grant eval set")
+    o = sub.add_parser("omega", help="Omega lane: checkpointed grants job")
+    osub = o.add_subparsers(dest="ocmd", required=True)
+    ov = osub.add_parser("verify", help="verify arbitrary grant input via Omega turn")
+    ov.add_argument("--input", required=True, help="grant .json or .txt listing")
+    ov.add_argument("--deadline"); ov.add_argument("--amount", type=int)
+    ov.add_argument("--tags"); ov.add_argument("--today")
+    ov.add_argument("--checkpoint", help="state file; rerun to resume")
+    ov.add_argument("--stop-after", type=int, help="stop after N steps (resume demo)")
+    ov.add_argument("--backend", default="echo")
+    ov.add_argument("--no-omega", action="store_true")
     args = parser.parse_args()
 
     if args.cmd == "verify":
@@ -41,6 +52,17 @@ def main() -> int:
         print(json.dumps(report, indent=2))
         return 0 if report["passed"] == report["total"] else 1
 
+    if args.cmd == "omega":
+        grant = parse_grant_input(args.input)
+        result = run_job(
+            grant, claimed_deadline=args.deadline,
+            claimed_amount_usd=args.amount,
+            applicant_tags=args.tags.split(",") if args.tags else None,
+            today=date.fromisoformat(args.today) if args.today else DEMO_TODAY,
+            checkpoint=args.checkpoint, stop_after=args.stop_after,
+            use_omega=not args.no_omega, backend=args.backend)
+        print(json.dumps(result, indent=2))
+        return 0 if result["complete"] else 2
     agent = GrantAgent.from_file(GRANTS)
     if args.gcmd == "list":
         found = find_grants(agent.grants, topic=args.topic,

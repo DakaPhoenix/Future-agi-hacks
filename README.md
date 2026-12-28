@@ -64,12 +64,27 @@ python3 -m wao_proof grants list --topic ai
 python3 -m wao_proof grants verify synthetic-river-arts-2027 \
   --deadline 2027-03-15 --amount 25000 --tags nonprofit,arts,california
 
-python3 -m wao_proof grants eval   # 12-case grant eval set
+python3 -m wao_proof grants eval   # 16-case grant eval set
 ```
 
-Grant evals: `evals/grant_cases.json`, 12 synthetic cases (supported,
-expired, amount/deadline mismatch, ineligible, missing-data, unknown).
-Current result: **12/12 (accuracy 1.0)**.
+Grant receipts also carry provenance where the listing states it
+(Skye's receipt ideas): `source_version`, `source_date` (as-of date),
+`retrieved_at`, and `listing_scope` (who/what the listing covers) --
+inside the hashed payload, `None` when unstated, never invented.
+
+Grant evals: `evals/grant_cases.json`, 16 synthetic cases (supported,
+expired, amount/deadline mismatch, ineligible, missing-data, unknown),
+including 4 labelled entailment traps (grant-13..16): a real-like grant
+with one subtly altered field (transposed deadline digits), an
+out-of-date source whose fields all match but whose `source_as_of` is
+stale (>365 days, so it does not entail current terms -> `UNSUPPORTED`),
+an accurate source whose eligibility scope (`california-based`)
+does not cover the applicant (`california-serving`), and a draft
+future policy raising a subsidiary threshold (under 50 -> under 100
+employees) that does not entail current eligibility for a
+75-employee subsidiary. Each entailment case pins the exact check
+that must catch it.
+Current result: **16/16 (accuracy 1.0)**.
 
 ## How it doesn't hallucinate
 
@@ -105,6 +120,45 @@ wao_proof/__main__.py CLI (verify / eval / grants list|verify|demo|eval)
 data/corpus.json      synthetic evidence corpus
 data/grants.json      synthetic grants corpus (current + expired + missing)
 evals/cases.json      20 synthetic eval cases
-evals/grant_cases.json 12 synthetic grant eval cases
-tests/                unittest suites (15 tests)
+evals/grant_cases.json 16 synthetic grant eval cases (incl. 4 entailment)
+tests/                unittest suites (22 tests)
+wao_proof/omega_lane.py Omega lane: real Omega turn + checkpoint/resume
+omega/                Omega scaffold (omega init, echo model) + real tool
+examples/             unseen-input grant examples (json + txt)
 ```
+
+## Omega lane — Track 1 (Real business problems)
+
+Confirmed lane: Omega in our submission/demo code; Greg owns Future AGI
+tracing/Observe proof. Minimal real integration, keyless:
+
+- `omega/` was scaffolded with the real CLI:
+  `npx -y @future-agi/omega@1.7.0 init omega --model echo --name "WAO Proof Agent"`.
+  `omega validate` passes; `npm install && npm run typecheck && npm start`
+  runs the echo agent through `@future-agi/omega-core`. In `omega/tools.ts`,
+  `quote_sources` is a real tool: it executes the Python grants verifier
+  and returns its cited receipt (the other scaffold tools remain labelled
+  stubs).
+- Python job runs one real Omega turn (`omega chat --backend echo --json`,
+  or the pinned npx fallback) and records its runId/traceId receipt.
+  **Echo does no reasoning** — it proves the Omega runtime path; the verdict
+  is the deterministic verifier's. A real model is `--backend <vendor>`
+  with that vendor's key in the environment only.
+- Arbitrary unseen input (JSON or labelled text), checkpointed steps
+  `omega_turn -> extract -> verify -> receipt` with a SHA-256 hash chain.
+  Stop halfway, rerun with the same checkpoint, and it resumes without
+  repeating steps or duplicating side effects (read-only; human approves).
+
+```bash
+# stop after 2 steps (exit 2), then resume to completion
+python3 -m wao_proof omega verify --input examples/unseen-grant.json \
+  --deadline 2027-06-01 --amount 10000 --tags nonprofit \
+  --checkpoint /tmp/wao.checkpoint.json --stop-after 2
+python3 -m wao_proof omega verify --input examples/unseen-grant.json \
+  --deadline 2027-06-01 --amount 10000 --tags nonprofit \
+  --checkpoint /tmp/wao.checkpoint.json
+```
+
+Requires Node 22.18+ for Omega; Python core stays stdlib-only.
+Future AGI tracing keys (`FI_API_KEY`/`FI_SECRET_KEY`) go in `.env` only,
+never in the repo — that wiring is Greg's tracing lane.

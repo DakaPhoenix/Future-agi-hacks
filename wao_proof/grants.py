@@ -5,8 +5,18 @@ deadline (published, matches the claim, not expired), eligibility
 (applicant tags cover the required tags), amount (published, matches the
 claim) -- and each check is recorded in the receipt as a refutation
 attempt with its citation, not just a verdict (audit trail is the product).
-Expired / mismatched / ineligible -> REFUTED. Missing data or unknown
-grant -> UNSUPPORTED, flagged for a human, never invented around.
+Expired / mismatched / ineligible -> REFUTED. Missing data, unknown
+grant, or a stale source (``source_as_of`` older than
+``SOURCE_MAX_AGE_DAYS``: accurate once does not entail current terms)
+-> UNSUPPORTED, flagged for a human, never invented around.
+
+Receipt provenance (Skye's receipt ideas): where the listing carries
+them, the receipt records ``source_version``, ``source_date`` (the
+source's as-of date), ``retrieved_at`` (when the listing was fetched),
+and ``listing_scope`` (who/what the listing actually covers, e.g. a
+current subsidiary threshold vs a draft future one). Absent metadata
+stays ``None`` in the receipt -- never backfilled or invented -- and
+all of it is inside the hashed payload.
 
 Stdlib only, synthetic corpus only, no secrets, no network.
 """
@@ -19,6 +29,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 DEMO_TODAY = date(2026, 12, 26)  # fixed demo "today" so the demo reproduces
+SOURCE_MAX_AGE_DAYS = 365  # older source_as_of cannot entail current terms
 
 
 @dataclass
@@ -32,12 +43,16 @@ class Grant:
     eligibility: list[str]
     topics: list[str]
     text: str
+    source_as_of: str | None = None  # ISO date the source terms are as of
+    source_version: str | None = None  # listing/policy version, if stated
+    retrieved_at: str | None = None    # ISO timestamp listing was fetched
+    listing_scope: str | None = None   # who/what the listing covers
 
 
 @dataclass
 class RefutationAttempt:
     check: str            # deadline_published | deadline_matches_claim |
-                          # deadline_not_expired | eligibility |
+                          # deadline_not_expired | eligibility | source_freshness |
                           # amount_published | amount_matches_claim | grant_found
     claim: str            # what was claimed / assumed
     source_value: str     # what the cited source actually says
@@ -58,6 +73,12 @@ class GrantReceipt:
     trace: list[str]
     human_approval: str   # required | not_required
     created_at: str
+    # Provenance, copied from the listing where available (None = the
+    # listing did not state it; never invented).
+    source_version: str | None = None
+    source_date: str | None = None    # source_as_of of the listing
+    retrieved_at: str | None = None   # when the listing was fetched
+    listing_scope: str | None = None  # who/what the listing covers
     receipt_hash: str = ""
 
     def finalize(self) -> "GrantReceipt":
@@ -106,6 +127,24 @@ def verify_grant(grant: Grant | None, *, claimed_deadline: str | None = None,
         return _receipt("", "", "UNSUPPORTED", today, [], attempts, [], trace, now)
 
     src = grant.source
+
+    # --- source freshness: an out-of-date source, however accurate when
+    # written, does not entail that its terms are still current. ---
+    if grant.source_as_of:
+        as_of = date.fromisoformat(grant.source_as_of)
+        age = (today - as_of).days
+        if age < 0 or age > SOURCE_MAX_AGE_DAYS:
+            attempts.append(RefutationAttempt(
+                "source_freshness", f"terms current on {today.isoformat()}",
+                f"source as of {grant.source_as_of}", src, "unsupported",
+                f"STALE SOURCE: as of {grant.source_as_of} ({age} days old, "
+                f"limit {SOURCE_MAX_AGE_DAYS}); does not entail current terms, "
+                "re-check against a current source."))
+        else:
+            attempts.append(RefutationAttempt(
+                "source_freshness", f"terms current on {today.isoformat()}",
+                f"source as of {grant.source_as_of}", src, "pass",
+                f"Source is {age} days old (limit {SOURCE_MAX_AGE_DAYS})."))
 
     # --- deadline: published? matches claim? not expired? ---
     if not grant.deadline:
@@ -189,17 +228,21 @@ def verify_grant(grant: Grant | None, *, claimed_deadline: str | None = None,
                      f"Budget plan for ${grant.amount_usd:,}",
                      "Human review + submit (agent never submits alone)"]
     return _receipt(grant.id, grant.name, verdict, today, [src],
-                    attempts, checklist, trace, now)
+                    attempts, checklist, trace, now, grant=grant)
 
 
 def _receipt(gid, name, verdict, today, citations, attempts, checklist,
-             trace, now) -> GrantReceipt:
+             trace, now, grant: Grant | None = None) -> GrantReceipt:
     return GrantReceipt(
         grant_id=gid, grant_name=name, verdict=verdict,
         checked_on=today.isoformat(), citations=citations,
         refutation_attempts=attempts, draft_checklist=checklist, trace=trace,
         human_approval="required",  # grants: a human always approves
         created_at=(now or datetime.now(timezone.utc)).isoformat(),
+        source_version=grant.source_version if grant else None,
+        source_date=grant.source_as_of if grant else None,
+        retrieved_at=grant.retrieved_at if grant else None,
+        listing_scope=grant.listing_scope if grant else None,
     ).finalize()
 
 
@@ -229,9 +272,23 @@ def run_grant_evals(cases_path: str | Path, grants_path: str | Path) -> dict:
         if "today" in case:
             kw["today"] = date.fromisoformat(case["today"])
         receipt = agent.verify(case["grant_id"], **kw)
+        # Entailment cases also pin the exact check that must catch them,
+        # so a right verdict for the wrong reason still fails the eval.
+        exp_check = case.get("expected_check")
+        check_ok = True
+        if exp_check:
+            got_outcomes = [a.outcome for a in receipt.refutation_attempts
+                            if a.check == exp_check]
+            check_ok = got_outcomes == [case.get("expected_check_outcome")]
         results.append({"id": case["id"], "expected": case["expected"],
                         "got": receipt.verdict,
-                        "ok": receipt.verdict == case["expected"],
+                        "label": case.get("label"),
+                        "entailment_type": case.get("entailment_type"),
+                        "expected_check": exp_check,
+                        "non_pass_checks": [a.check for a in
+                                            receipt.refutation_attempts
+                                            if a.outcome != "pass"],
+                        "ok": receipt.verdict == case["expected"] and check_ok,
                         "receipt_hash": receipt.receipt_hash})
     passed = sum(r["ok"] for r in results)
     return {"total": len(results), "passed": passed,
